@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://workspace75-tools.github.io/sitemap.xml
+Sitemap: https://aryan-workspace75-tools.github.io/sitemap.xml
