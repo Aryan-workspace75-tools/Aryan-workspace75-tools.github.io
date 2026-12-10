@@ -1,139 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stylish Name Generator for Free Fire, BGMI & Instagram (Free)</title>
-<meta name="description" content="Free stylish name generator. Make cool fonts, symbols and attitude names for Free Fire, BGMI and Instagram. Copy and paste in one tap.">
-<link rel="canonical" href="https://aryan-workspace75-tools.github.io/">
-<style>
-:root{--bg:#fff;--card:#f3f3f8;--tx:#16161d;--mu:#666;--ac:#6d28d9;--bd:#d9d9e3;--bad:#c62828}
-@media(prefers-color-scheme:dark){:root{--bg:#0f0f14;--card:#1a1a23;--tx:#f0f0f5;--mu:#9a9aab;--ac:#a78bfa;--bd:#2c2c3a;--bad:#ff6b6b}}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6}
-.w{max-width:760px;margin:0 auto;padding:16px}
-h1{font-size:1.6rem;margin:8px 0}h2{font-size:1.2rem;margin-top:28px}
-.mu{color:var(--mu);font-size:.9rem}
-input,select{width:100%;padding:12px;font-size:1rem;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx)}
-.row{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
-.tabs button,.vibes button{padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font-size:.95rem;cursor:pointer}
-.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
-.item{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin:8px 0}
-.item .t{flex:1;font-size:1.15rem;word-break:break-word}
-.item small{display:block;color:var(--mu);font-size:.75rem}
-.item small.bad{color:var(--bad)}
-.item button{padding:8px 14px;border:0;border-radius:8px;background:var(--ac);color:#fff;cursor:pointer}
-footer{margin:40px 0 20px;padding-top:14px;border-top:1px solid var(--bd);font-size:.9rem}
-footer a{color:var(--ac);margin-right:12px}
-.ad{min-height:90px;margin:16px 0;text-align:center;color:var(--mu);font-size:.75rem}
-</style>
-<!-- AdSense approve hone ke baad yahan apna script daalna:
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX" crossorigin="anonymous"></script> -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stylish Name Generator - Cool Fonts & Symbols for Free Fire, BGMI & Instagram</title>
+  <meta name="description" content="Create cool and stylish names for Free Fire, BGMI, and Instagram. Type your name, choose from fancy fonts, symbols, or random vibes, and copy with one click.">
+  <!-- अपनी पुरानी CSS फ़ाइल का लिंक या <style> टैग यहाँ रखें -->
 </head>
 <body>
-<div class="w">
-<h1>Stylish Name Generator</h1>
-<p class="mu">Free Fire, BGMI aur Instagram ke liye cool naam banao. Naam likho, style chuno, copy karo.</p>
 
-<input id="nm" placeholder="Apna naam likho (jaise: Raj)" maxlength="30" autocomplete="off">
-<div class="row">
-<select id="gm"><option value="12">Free Fire (12 letters)</option><option value="14">BGMI (14 letters)</option><option value="30">Instagram (30 letters)</option><option value="99">Other (no limit)</option></select>
-</div>
-<div class="row tabs"><button class="on" data-m="f">Fonts</button><button data-m="s">Symbols</button><button data-m="v">Random Vibe</button></div>
-<div class="row vibes" id="vb" style="display:none">
-<button>Attitude</button><button>Killer</button><button>Royal</button><button>Cute</button>
-</div>
-<div class="ad"><!-- Ad slot 1 yahan --></div>
-<div id="out"></div>
-<div class="ad"><!-- Ad slot 2 yahan --></div>
+  <header>
+    <h1>Stylish Name Generator</h1>
+    <p>Create cool and stylish names for Free Fire, BGMI, and Instagram. Type your name, choose a style, and copy it instantly.</p>
+  </header>
 
-<h2>Stylish name kaise banayein?</h2>
-<p>Upar apna naam likho. Phir "Fonts" me 18 alag styles milenge, "Symbols" me naam ke aaju-baaju lagne wale designs milenge, aur "Random Vibe" se Attitude, Killer, Royal ya Cute naam apne aap ban jayenge. Jo pasand aaye uske saath wale Copy button par tap karo aur game ya Instagram me paste kar do.</p>
-<h2>Free Fire aur BGMI naam tips</h2>
-<p>Free Fire me naam ki limit 12 akshar hoti hai aur BGMI me 14. Stylish akshar kabhi kabhi limit me alag ginte hain, isliye pehle chhota naam try karo. Kuch game kuch special symbols accept nahi karte. Agar naam na chale to doosra style try karo, ya simple font aur chhota symbol use karo.</p>
-<h2>Sawal jawab</h2>
-<p><b>Kya ye free hai?</b> Haan, bilkul free hai. Koi login ya payment nahi.<br>
-<b>Kya naam game me chalega?</b> Zyada tar styles chalte hain, par har game ke rules alag hote hain. Na chale to doosra style chuno.<br>
-<b>Naam kahin save hota hai?</b> Nahi, sab kuch aapke phone ya computer me hi banta hai.</p>
+  <main>
+    <!-- टूल का हिस्सा (अपना पुराना input और buttons ID/class के साथ यहाँ रखें, सिर्फ़ टेक्स्ट बदलें) -->
+    <section class="tool-box">
+      <input type="text" id="nameInput" placeholder="Enter your name (e.g., Alex)">
+      
+      <select id="gameLimit">
+        <option value="12">Free Fire (12 characters)</option>
+        <option value="14">BGMI (14 characters)</option>
+        <option value="30">Instagram (30 characters)</option>
+      </select>
 
-<h2>Articles</h2>
-<p><a href="free-fire-stylish-name-tips.html">Free Fire me Stylish Name Kaise Rakhein</a><br>
-<a href="bgmi-name-ideas.html">BGMI ke liye Best Name Ideas aur Tips</a><br>
-<a href="instagram-username-ideas.html">Instagram Username aur Name Kaise Chunein</a><br>
-<a href="instagram-bio-stylish-name.html">Instagram Bio me Stylish Name Kaise Lagayein</a><br>
-<a href="attitude-name-for-boys.html">Attitude Name for Boys: Ideas aur Tips</a><br>
-<a href="free-fire-guild-name-ideas.html">Free Fire Guild Name Ideas aur Tips</a></p>
+      <div class="tab-buttons">
+        <button id="fontsBtn">Fonts</button>
+        <button id="symbolsBtn">Symbols</button>
+      </div>
 
-<footer><a href="info.html#about">About</a><a href="info.html#privacy">Privacy Policy</a><a href="info.html#contact">Contact</a></footer>
-</div>
-<script>
-const R=(u,l,d)=>s=>Array.from(s).map(c=>{const k=c.codePointAt(0);
-if(u&&k>=65&&k<=90)return String.fromCodePoint(u+k-65);
-if(l&&k>=97&&k<=122)return String.fromCodePoint(l+k-97);
-if(d&&k>=48&&k<=57)return String.fromCodePoint(d+k-48);return c}).join('');
-const UP=u=>s=>R(u,u,0)(s.toUpperCase());
-const M=m=>s=>Array.from(s).map(c=>c===' '?c:c+m).join('');
-const SC=Array.from('ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢ');
-const F=[
-['Bold',R(0x1D400,0x1D41A,0x1D7CE)],['Italic',R(0x1D434,0x1D44E,0)],['Bold Italic',R(0x1D468,0x1D482,0)],
-['Script',R(0x1D4D0,0x1D4EA,0)],['Gothic',R(0x1D56C,0x1D586,0)],['Sans',R(0x1D5A0,0x1D5BA,0x1D7E2)],
-['Sans Bold',R(0x1D5D4,0x1D5EE,0x1D7EC)],['Sans Bold Italic',R(0x1D63C,0x1D656,0)],['Monospace',R(0x1D670,0x1D68A,0x1D7F6)],
-['Circle',R(0x24B6,0x24D0,0)],['Black Circle',UP(0x1F150)],['Square',UP(0x1F130)],['Black Square',UP(0x1F170)],
-['Wide',R(0xFF21,0xFF41,0xFF10)],
-['Small Caps',s=>Array.from(s.toLowerCase()).map(c=>/[a-z]/.test(c)?SC[c.charCodeAt(0)-97]:c).join('')],
-['Cut Line',M('\u0336')],['Underline',M('\u0332')],['Slash',M('\u0338')]];
-const D=['꧁ N ꧂','★彡 N 彡★','【 N 】','『 N 』','•°¯`•• N ••´¯°•','♛ N ♛','☠ N ☠','⚡ N ⚡','✿ N ✿','ღ N ღ','࿇ N ࿇','⛧ N ⛧','♡ N ♡','ミ★ N ★彡','『★ N ★』','⫷ N ⫸','◥ N ◤','☬ N ☬','✧ N ✧','✦ N ✦','░▒▓ N ▓▒░','「 N 」'];
-const V={
-Attitude:{a:['Dark','Savage','Lone','Mad','Rebel','Toxic','Ruthless'],b:['King','Wolf','Boss','Rider','Vibe','Don','Ninja']},
-Killer:{a:['Sniper','Deadly','Shadow','Silent','Blood','Ghost','Fatal'],b:['Killer','Hunter','Reaper','Slayer','Shot','Beast','Assassin']},
-Royal:{a:['Royal','Prince','Majestic','Noble','Grand','Elite','Crown'],b:['Raja','King','Emperor','Lord','Rajput','Legend','Throne']},
-Cute:{a:['Sweet','Baby','Lovely','Tiny','Pinky','Sunny','Cutie'],b:['Angel','Panda','Bunny','Star','Cherry','Honey','Moon']}};
-const $=id=>document.getElementById(id);
-let mode='f';
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-function limit(){return +$('gm').value}
-function render(list){
-const o=$('out');o.textContent='';
-list.forEach(([label,text])=>{
-const len=Array.from(text).length,bad=len>limit();
-const d=document.createElement('div');d.className='item';
-const t=document.createElement('div');t.className='t';
-t.textContent=text;
-const sm=document.createElement('small');if(bad)sm.className='bad';
-sm.textContent=label+' · '+len+' akshar'+(bad?' (limit se zyada)':'');
-t.appendChild(sm);
-const b=document.createElement('button');b.textContent='Copy';
-b.onclick=()=>copy(text,b);
-d.append(t,b);o.appendChild(d);});
-}
-function copy(text,b){
-const done=()=>{b.textContent='Copied!';setTimeout(()=>b.textContent='Copy',1200)};
-if(navigator.clipboard){navigator.clipboard.writeText(text).then(done,fb)}else fb();
-function fb(){const x=document.createElement('textarea');x.value=text;document.body.appendChild(x);x.select();
-try{document.execCommand('copy')}catch(e){}document.body.removeChild(x);done()}}
-function base(){return $('nm').value.trim()||'Player'}
-function update(){
-const n=base();
-if(mode==='f')render(F.map(([l,f])=>[l,f(n)]));
-else if(mode==='s')render(D.map(d=>['Symbol',d.replace('N',R(0x1D5D4,0x1D5EE,0x1D7EC)(n))]));
-}
-function vibe(v){
-const w=V[v],out=[];
-for(let i=0;i<10;i++){
-const name=$('nm').value.trim();
-const core=name?(Math.random()<.5?pick(w.a)+name:name+pick(w.b)):pick(w.a)+pick(w.b);
-const f=pick(F.slice(0,9)),dec=pick(D);
-out.push([v,Math.random()<.5?dec.replace('N',f[1](core)):f[1](core)]);}
-render(out);
-}
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
-document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));
-b.classList.add('on');mode=b.dataset.m;
-$('vb').style.display=mode==='v'?'flex':'none';
-if(mode==='v')$('out').textContent='Upar se ek vibe chuno.';else update();});
-document.querySelectorAll('#vb button').forEach(b=>b.onclick=()=>vibe(b.textContent));
-$('nm').oninput=update;$('gm').onchange=()=>{mode==='v'?0:update()};
-update();
-</script>
+      <button id="randomVibeBtn">Random Vibe</button>
+
+      <div class="vibe-buttons">
+        <button data-vibe="attitude">Attitude</button>
+        <button data-vibe="killer">Killer</button>
+        <button data-vibe="royal">Royal</button>
+        <button data-vibe="cute">Cute</button>
+      </div>
+
+      <div id="outputArea">
+        <p>Select a vibe or style from above to generate names.</p>
+      </div>
+    </section>
+
+    <!-- गाइड और टिप्स (English में) -->
+    <section class="guide-section">
+      <h2>How to Create a Stylish Name?</h2>
+      <p>Type your name in the box above. You will get 18 unique text styles under the "Fonts" tab, decorative designs under "Symbols", and instant gaming names under "Random Vibe" such as Attitude, Killer, Royal, or Cute. Simply tap the Copy button next to your favorite design and paste it directly into your game profile or Instagram bio.</p>
+
+      <h2>Free Fire and BGMI Name Tips</h2>
+      <p>Free Fire allows a maximum of 12 characters for player names, while BGMI allows up to 14 characters. Sometimes fancy Unicode symbols count as two characters, so try keeping your base name short. Additionally, certain games restrict specific special characters—if a style does not work, try another font or use simpler symbols.</p>
+
+      <h2>Frequently Asked Questions (FAQ)</h2>
+      <div class="faq-item">
+        <h3>Is this tool completely free?</h3>
+        <p>Yes, it is 100% free to use. There is no login, registration, or payment required.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Will these stylish names work in games?</h3>
+        <p>Most fonts and symbols work smoothly in Free Fire, BGMI, and social media apps. However, every platform has different character rules, so if one style gets rejected, simply pick another variation.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is my entered name saved anywhere?</h3>
+        <p>No, we do not store any data. Everything is generated instantly inside your phone or computer browser.</p>
+      </div>
+    </section>
+
+    <!-- आर्टिकल्स के लिंक्स -->
+    <section class="articles-section">
+      <h2>Helpful Guides & Articles</h2>
+      <ul>
+        <li><a href="free-fire-stylish-name.html">How to Set a Stylish Name in Free Fire</a></li>
+        <li><a href="bgmi-best-name-ideas.html">Best Name Ideas and Tips for BGMI Players</a></li>
+        <li><a href="instagram-username-guide.html">How to Choose a Unique Instagram Username</a></li>
+        <li><a href="instagram-bio-stylish-name.html">How to Add Stylish Fonts to Your Instagram Bio</a></li>
+        <li><a href="attitude-names-for-boys.html">Top Attitude Name Ideas and Tips for Boys</a></li>
+        <li><a href="free-fire-guild-names.html">Creative Free Fire Guild Name Ideas and Tips</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <nav>
+      <a href="about.html">About Us</a> |
+      <a href="privacy-policy.html">Privacy Policy</a> |
+      <a href="contact.html">Contact Us</a>
+    </nav>
+    <p>&copy; 2026 Stylish Name Generator. All rights reserved.</p>
+  </footer>
+
+  <!-- अपनी पुरानी JavaScript फ़ाइल का लिंक या <script> टैग यहाँ रखें -->
 </body>
 </html>
