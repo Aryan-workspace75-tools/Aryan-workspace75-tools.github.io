@@ -5,91 +5,330 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Stylish Name Generator - Cool Fonts & Symbols for Free Fire, BGMI & Instagram</title>
   <meta name="description" content="Create cool and stylish names for Free Fire, BGMI, and Instagram. Type your name, choose from fancy fonts, symbols, or random vibes, and copy with one click.">
-  <!-- अपनी पुरानी CSS फ़ाइल का लिंक या <style> टैग यहाँ रखें -->
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      max-width: 550px;
+      margin: 0 auto;
+      padding: 20px 16px;
+      background-color: #ffffff;
+      color: #1f2937;
+      line-height: 1.6;
+    }
+    header h1 {
+      font-size: 26px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+    header p {
+      font-size: 14px;
+      color: #4b5563;
+      margin-bottom: 18px;
+    }
+    .tool-section {
+      margin-bottom: 24px;
+    }
+    #nameInput {
+      width: 100%;
+      padding: 15px 16px;
+      font-size: 17px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      background-color: #f3f4f6;
+      color: #111827;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    #nameInput:focus {
+      background-color: #ffffff;
+      border-color: #6d28d9;
+    }
+    #gameLimit {
+      width: 100%;
+      padding: 13px 14px;
+      font-size: 15px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      background-color: #f3f4f6;
+      color: #111827;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    button {
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      background-color: #f9fafb;
+      color: #1f2937;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #f3f4f6;
+    }
+    #randomVibeBtn {
+      width: 100%;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 600;
+      background-color: #6d28d9;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    #randomVibeBtn:hover {
+      background-color: #5b21b6;
+    }
+    #outputArea {
+      min-height: 120px;
+      padding: 16px 0;
+      font-size: 15px;
+      color: #374151;
+    }
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background-color: #f9fafb;
+    }
+    .result-text {
+      font-size: 16px;
+      word-break: break-all;
+    }
+    .copy-btn {
+      padding: 6px 14px;
+      font-size: 13px;
+      background-color: #6d28d9;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      margin-left: 10px;
+    }
+    .content-section h2, .articles-section h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+      margin-top: 24px;
+      margin-bottom: 8px;
+    }
+    .content-section p, .faq-item {
+      font-size: 14px;
+      color: #374151;
+      margin-bottom: 12px;
+    }
+    .faq-item strong {
+      color: #111827;
+    }
+    .articles-section ul {
+      list-style: none;
+      padding: 0;
+    }
+    .articles-section li {
+      margin-bottom: 8px;
+    }
+    .articles-section a {
+      font-size: 14px;
+      color: #2563eb;
+      text-decoration: underline;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 13px;
+    }
+    footer a {
+      color: #2563eb;
+      text-decoration: underline;
+      margin-right: 12px;
+    }
+  </style>
 </head>
 <body>
 
   <header>
     <h1>Stylish Name Generator</h1>
-    <p>Create cool and stylish names for Free Fire, BGMI, and Instagram. Type your name, choose a style, and copy it instantly.</p>
+    <p>Create cool names for Free Fire, BGMI, and Instagram. Type your name, choose a style, and copy it.</p>
   </header>
 
   <main>
-    <!-- टूल का हिस्सा (अपना पुराना input और buttons ID/class के साथ यहाँ रखें, सिर्फ़ टेक्स्ट बदलें) -->
-    <section class="tool-box">
+    <section class="tool-section">
       <input type="text" id="nameInput" placeholder="Enter your name (e.g., Alex)">
       
       <select id="gameLimit">
-        <option value="12">Free Fire (12 characters)</option>
-        <option value="14">BGMI (14 characters)</option>
-        <option value="30">Instagram (30 characters)</option>
+        <option value="12">Free Fire (12 letters)</option>
+        <option value="14">BGMI (14 letters)</option>
+        <option value="30">Instagram (30 letters)</option>
       </select>
 
-      <div class="tab-buttons">
-        <button id="fontsBtn">Fonts</button>
-        <button id="symbolsBtn">Symbols</button>
+      <div class="grid-2">
+        <button onclick="generateFonts()">Fonts</button>
+        <button onclick="generateSymbols()">Symbols</button>
       </div>
 
-      <button id="randomVibeBtn">Random Vibe</button>
+      <button id="randomVibeBtn" onclick="generateRandomVibe()">Random Vibe</button>
 
-      <div class="vibe-buttons">
-        <button data-vibe="attitude">Attitude</button>
-        <button data-vibe="killer">Killer</button>
-        <button data-vibe="royal">Royal</button>
-        <button data-vibe="cute">Cute</button>
+      <div class="grid-2">
+        <button onclick="generateVibe('attitude')">Attitude</button>
+        <button onclick="generateVibe('killer')">Killer</button>
+        <button onclick="generateVibe('royal')">Royal</button>
+        <button onclick="generateVibe('cute')">Cute</button>
       </div>
 
       <div id="outputArea">
-        <p>Select a vibe or style from above to generate names.</p>
+        <p>Select a vibe or style from above.</p>
       </div>
     </section>
 
-    <!-- गाइड और टिप्स (English में) -->
-    <section class="guide-section">
+    <section class="content-section">
       <h2>How to Create a Stylish Name?</h2>
-      <p>Type your name in the box above. You will get 18 unique text styles under the "Fonts" tab, decorative designs under "Symbols", and instant gaming names under "Random Vibe" such as Attitude, Killer, Royal, or Cute. Simply tap the Copy button next to your favorite design and paste it directly into your game profile or Instagram bio.</p>
+      <p>Type your name above. You will get 18 different styles in "Fonts", designs to place around your name in "Symbols", and instant Attitude, Killer, Royal, or Cute names with "Random Vibe". Tap the Copy button next to the one you like and paste it into your game or Instagram.</p>
 
       <h2>Free Fire and BGMI Name Tips</h2>
-      <p>Free Fire allows a maximum of 12 characters for player names, while BGMI allows up to 14 characters. Sometimes fancy Unicode symbols count as two characters, so try keeping your base name short. Additionally, certain games restrict specific special characters—if a style does not work, try another font or use simpler symbols.</p>
+      <p>Free Fire has a 12-character name limit and BGMI has a 14-character limit. Stylish letters sometimes count differently toward the limit, so try a shorter name first. Some games do not accept certain special symbols. If a name does not work, try another style or use a simpler font and smaller symbol.</p>
 
-      <h2>Frequently Asked Questions (FAQ)</h2>
+      <h2>Frequently Asked Questions</h2>
       <div class="faq-item">
-        <h3>Is this tool completely free?</h3>
-        <p>Yes, it is 100% free to use. There is no login, registration, or payment required.</p>
+        <strong>Is this free?</strong> Yes, completely free. No login or payment required.
       </div>
       <div class="faq-item">
-        <h3>Will these stylish names work in games?</h3>
-        <p>Most fonts and symbols work smoothly in Free Fire, BGMI, and social media apps. However, every platform has different character rules, so if one style gets rejected, simply pick another variation.</p>
+        <strong>Will the name work in the game?</strong> Most styles work, though every game has different rules. If one does not work, choose another style.
       </div>
       <div class="faq-item">
-        <h3>Is my entered name saved anywhere?</h3>
-        <p>No, we do not store any data. Everything is generated instantly inside your phone or computer browser.</p>
+        <strong>Is the name saved anywhere?</strong> No, everything is generated right on your phone or computer.
       </div>
     </section>
 
-    <!-- आर्टिकल्स के लिंक्स -->
     <section class="articles-section">
-      <h2>Helpful Guides & Articles</h2>
+      <h2>Articles</h2>
       <ul>
         <li><a href="free-fire-stylish-name.html">How to Set a Stylish Name in Free Fire</a></li>
-        <li><a href="bgmi-best-name-ideas.html">Best Name Ideas and Tips for BGMI Players</a></li>
-        <li><a href="instagram-username-guide.html">How to Choose a Unique Instagram Username</a></li>
-        <li><a href="instagram-bio-stylish-name.html">How to Add Stylish Fonts to Your Instagram Bio</a></li>
-        <li><a href="attitude-names-for-boys.html">Top Attitude Name Ideas and Tips for Boys</a></li>
-        <li><a href="free-fire-guild-names.html">Creative Free Fire Guild Name Ideas and Tips</a></li>
+        <li><a href="bgmi-best-name-ideas.html">Best Name Ideas and Tips for BGMI</a></li>
+        <li><a href="instagram-username-guide.html">How to Choose an Instagram Username and Name</a></li>
+        <li><a href="instagram-bio-stylish-name.html">How to Add a Stylish Name in Instagram Bio</a></li>
+        <li><a href="attitude-names-for-boys.html">Attitude Name for Boys: Ideas and Tips</a></li>
+        <li><a href="free-fire-guild-names.html">Free Fire Guild Name Ideas and Tips</a></li>
       </ul>
     </section>
   </main>
 
   <footer>
-    <nav>
-      <a href="about.html">About Us</a> |
-      <a href="privacy-policy.html">Privacy Policy</a> |
-      <a href="contact.html">Contact Us</a>
-    </nav>
-    <p>&copy; 2026 Stylish Name Generator. All rights reserved.</p>
+    <a href="about.html">About</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="contact.html">Contact</a>
   </footer>
 
-  <!-- अपनी पुरानी JavaScript फ़ाइल का लिंक या <script> टैग यहाँ रखें -->
+  <script>
+    const normal = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const fontMaps = [
+      "𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙",
+      "𝑎𝑏𝑐𝑑𝑒𝑓𝑔ℎ𝑖𝑗𝑘𝑙𝑚𝑛𝑜𝑝𝑞𝑟𝑠𝑡𝑢𝑣𝑤𝑥𝑦𝑧𝐴𝐵𝐶𝐷𝐸𝐹𝐺𝐻𝐼𝐽𝐾𝐿𝑀𝑁𝑂𝑃𝑄𝑅𝑆𝑇𝑈𝑉𝑊𝑋𝑌𝑍",
+      "𝒂𝒃𝒄𝒅𝒆𝒇𝒈𝒉𝒊𝒋𝒌𝒍𝒎𝒏𝒐𝒑𝒒𝒓𝒔𝒕𝒖𝒗𝒘𝒙𝒚𝒛𝑨𝑩𝑪𝑫𝑬𝑭𝑮𝑯𝑰𝑱𝑲𝑳𝑴𝑵𝑶𝑷𝑸𝑹𝑺𝑻𝑼𝑽𝑾𝑿𝒀𝒁",
+      "𝒶𝒷𝒸𝒹ℯ𝒻ℊ𝒽𝒾𝒿𝓀𝓁𝓂𝓃ℴ𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵",
+      "𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩",
+      "𝔞𝔟𝔠𝔡𝔢𝔣𝔤𝔥𝔦𝔧𝔨𝔩𝔪𝔫𝔬𝔭𝔮𝔯𝔰𝔱𝔲𝔳𝔴𝔵𝔶𝔷𝔄𝔅ℭ𝔇𝔈𝔉𝔊ℌℑ𝔍𝔎𝔏𝔐𝔑𝔒𝔓𝔔ℜ𝔖𝔗𝔘𝔙𝔚𝔛𝔜ℨ",
+      "𝖆𝖇𝖈𝖉𝖊𝖋𝖌𝖍𝖎𝖏𝖐𝖑𝖒𝖓𝖔𝖕𝖖𝖗𝖘𝖙𝖚𝖛𝖜𝖝𝖞𝖟𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅",
+      "𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ",
+      "𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝘆𝘇𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭",
+      "𝘢𝘣𝘤𝘥𝘦𝘧𝘨𝘩𝘪𝘫𝘬𝘭𝘮𝘯𝘰𝘱𝘲𝘳𝘴𝘵𝘶𝘷𝘸𝘹𝘺𝘻𝘈𝘉𝘊𝘋𝘌𝘍𝘎𝘏𝘐𝘑𝘒𝘓𝘔𝘕𝘖𝘗𝘘𝘙𝘚𝘛𝘜𝘝𝘞𝘟𝘠𝘡",
+      "𝙖𝙗𝙘𝙙𝙚𝙛𝙜𝙝𝙞𝙟𝙠𝙡𝙢𝙣𝙤𝙥𝙦𝙧𝙨𝙩𝙪𝙫𝙬𝙭𝙮𝙯𝘼𝘽𝘾𝘿𝙀𝙁𝙂𝙃𝙄𝙅𝙆𝙇𝙈𝙉𝙊𝙋𝙌𝙍𝙎𝙏𝙐𝙑𝙒𝙓𝙔𝙕",
+      "𝚊𝚋𝚌𝚍𝚎𝚏𝚐𝚑𝚒𝚓𝚔𝚕𝚖𝚗𝚘𝚙𝚚𝚛𝚜𝚝𝚞𝚟𝚠𝚡𝚢𝚣𝙰𝙱𝙲𝙳𝙴𝙵𝙶𝙷𝙸𝙹𝙺𝙻𝙼𝙽𝙾𝙿𝚀𝚁𝚂𝚃𝚄𝚅𝚆𝚇𝚈𝚉",
+      "ⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ",
+      "🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩",
+      "🅰🅱🅲🅳🅴🅵🅶🅷🅸🅹🅺🅻🅼🅽🅾🅿🆀🆁🆂🆃🆄🆅🆆🆇🆈🆉🅰🅱🅲🅳🅴🅵🅶🅷🅸🅹🅺🅻🅼🅽🅾🅿🆀🆁🆂🆃🆄🆅🆆🆇🆈🆉",
+      "ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ",
+      "αв¢∂єfgнιנкℓмησρqяѕтυνωχуzαв¢∂єfgнιנкℓмησρqяѕтυνωχуz",
+      "ﾑ乃ᄃり乇ｷムんﾉﾌズﾚﾶ刀のりゐ尺丂ｲひ√Wﾒﾘ乙ﾑ乃ᄃり乇ｷムんﾉﾌズﾚﾶ刀のりゐ尺丂ｲひ√Wﾒﾘ乙"
+    ];
+
+    const symbolWrappers = [
+      ["★彡 ", " 彡★"], ["꧁༒ ", " ༒꧂"], ["亗 ", " 亗"], ["乡 ", " 乡"],
+      ["⚡ ", " ⚡"], ["♛ ", " ♛"], ["『 ", " 』"], ["ツ ", " ツ"],
+      ["×͜× ", " ×͜×"], ["❖ ", " ❖"], ["☬ ", " ☬"], ["么 ", " 么"]
+    ];
+
+    const vibes = {
+      attitude: ["亗 ßøss ", " 亗", "×͜× Ðevïl ", " ×͜×", "乡 ßadßøy ", " 乡", "⚡ ₭ïng ", " ⚡"],
+      killer: ["꧁༒ ₭ïllêr ", " ༒꧂", "☠ ₴nïpêr ", " ☠", "亗 Ħuntêr ", " 亗", "⚔ Ɽêapêr ", " ⚔"],
+      royal: ["♛ Ɽøyal ", " ♛", "♔ Ᵽrïncê ", " ♔", "❖ ₦awab ", " ❖", "★ Ⱡêgênd ", " ★"],
+      cute: ["♡ ₳ngêl ", " ♡", "✿ ₵utïê ", " ✿", "✨ ₴wêêt ", " ✨", "❀ Ᵽrïncêss ", " ❀"]
+    };
+
+    function getName() {
+      const val = document.getElementById("nameInput").value.trim();
+      return val || "Alex";
+    }
+
+    function applyFont(text, mapStr) {
+      const chars = Array.from(mapStr);
+      return Array.from(text).map(ch => {
+        const idx = normal.indexOf(ch);
+        return idx !== -1 && chars[idx] ? chars[idx] : ch;
+      }).join("");
+    }
+
+    function renderResults(list) {
+      const area = document.getElementById("outputArea");
+      area.innerHTML = list.map(item => `
+        <div class="result-row">
+          <span class="result-text">${item}</span>
+          <button class="copy-btn" onclick="copyText(this, '${item.replace(/'/g, "\\'")}')">Copy</button>
+        </div>
+      `).join("");
+    }
+
+    function generateFonts() {
+      const name = getName();
+      const results = fontMaps.map(map => applyFont(name, map));
+      renderResults(results);
+    }
+
+    function generateSymbols() {
+      const name = applyFont(getName(), fontMaps[0]);
+      const results = symbolWrappers.map(pair => pair[0] + name + pair[1]);
+      renderResults(results);
+    }
+
+    function generateVibe(type) {
+      const base = applyFont(getName(), fontMaps[4]);
+      const pairList = vibes[type];
+      const results = [];
+      for (let i = 0; i < pairList.length; i += 2) {
+        results.push(pairList[i] + base + pairList[i + 1]);
+      }
+      renderResults(results);
+    }
+
+    function generateRandomVibe() {
+      const keys = Object.keys(vibes);
+      const randomKey = keys[Math.floor(Math.random() * keys.length)];
+      generateVibe(randomKey);
+    }
+
+    function copyText(btn, text) {
+      navigator.clipboard.writeText(text);
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = "Copy"; }, 1500);
+    }
+  </script>
+
 </body>
 </html>
